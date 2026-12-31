@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-ink: #0f172a;
+  --color-ink-muted: #475569;
+  --color-ink-subtle: #64748b;
+  --color-hairline: #e2e8f0;
+  --color-river: #0e7490;
+  --color-river-deep: #155e75;
+  --color-missionary: #3730a3;
+  --color-cannibal: #b45309;
+  --color-safe: #047857;
+  --color-danger: #b91c1c;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes riverDrift {
+    0% {
+      transform: translateX(-18px);
+      opacity: 0.35;
+    }
+    50% {
+      opacity: 0.72;
+    }
+    100% {
+      transform: translateX(18px);
+      opacity: 0.35;
+    }
+  }
+
+  @keyframes bankShake {
+    0%, 100% {
+      transform: translateX(0);
+    }
+    20% {
+      transform: translateX(-5px);
+    }
+    40% {
+      transform: translateX(5px);
+    }
+    60% {
+      transform: translateX(-3px);
+    }
+    80% {
+      transform: translateX(3px);
+    }
+  }
+
+  @keyframes boatBob {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-2.5px);
+    }
+  }
+
+  .animate-river-drift {
+    animation: riverDrift 6.5s ease-in-out infinite alternate;
+  }
+
+  .animate-river-drift-slow {
+    animation: riverDrift 9s ease-in-out infinite alternate-reverse;
+  }
+
+  .animate-bank-shake {
+    animation: bankShake 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .animate-boat-bob {
+    animation: boatBob 3.2s ease-in-out infinite;
+  }
+}
+
+.boat-glide {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "River Crossing Lab",
+  "description": "Interactive Missionaries and Cannibals river-crossing puzzle activity with step-by-step BFS, DFS, and A* algorithm visualization, state-space graph exploration, and classroom quiz.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
